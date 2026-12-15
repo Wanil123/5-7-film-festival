@@ -16,7 +16,8 @@
                 {{-- IMAGE --}}
                 <div class="h-[200px] rounded-sm overflow-hidden">
                     <a href="{{ route('news.show', $article->id) }}">
-                        <img src="{{ asset('images/news/'. $article->image) }}" alt=""
+                        <img src="{{ asset('images/news/'. $article->image) }}" alt="{{ $article->title }}"
+                            loading="lazy" decoding="async"
                             class="object-cover w-full h-full">
                     </a>
                 </div>

@@ -23,8 +23,8 @@
                 Films
             </x-link.nav>
 
-            <x-link.nav route="#" isFooter="true">
-                Activités
+            <x-link.nav route="{{ route('programmation.index') }}" isFooter="true">
+                Horaire
             </x-link.nav>
 
             <x-link.nav route="{{ route('admin.news') }}" isFooter="true">

@@ -23,7 +23,7 @@
                 </div>
                 <div>
                     <x-message.error-input name="message" />
-                    <textarea name="message" placeholder="Message" cols="30" rows="10" class="w-full py-2 px-3 text-noir font-medium border-2 border-gris_pale rounded-sm shadow appearance-none leading-tight focus:outline-none focus:shadow-outline"></textarea>
+                    <textarea name="message" placeholder="Message" aria-label="Message" cols="30" rows="10" class="w-full py-2 px-3 text-noir font-medium border-2 border-gris_pale rounded-sm shadow appearance-none leading-tight focus:outline-none focus:shadow-outline">{{ old('message') }}</textarea>
                 </div>
                 <div>
                     <x-form.submit value="Envoyez" colorBg="bg-white" colorText="text-noir" />

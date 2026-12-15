@@ -18,18 +18,24 @@
                 </nav>
 
                 {{-- FILTRE --}}
-                <div class="flex justify-center flex-wrap gap-4 py-6">
-                    @foreach ($genres as $genre)
-                        <x-programmation.filtre-link route="{{ route('programmation.genre', $genre->title) }}#horaire"
-                            :actif="(is_array($filteredGenre) && $filteredGenre['genre'] === $genre->title) ||
-                                (is_string($filteredGenre) && $filteredGenre === $genre->title)" color="{{ $genre->color }}">
-                            {{ $genre->title }}
-                        </x-programmation.filtre-link>
-                    @endforeach
+                <div id="filtre-horaire"
+                    data-complet="{{ $filteredGenre ? '0' : '1' }}"
+                    data-actif="{{ is_string($filteredGenre) ? $filteredGenre : '' }}"
+                    data-tous="{{ route('programmation.index') }}#horaire"
+                    data-genres='@json($genres->map(fn ($genre) => ["title" => $genre->title, "href" => route("programmation.genre", $genre->title)."#horaire"])->values())'>
+                    <div class="flex justify-center flex-wrap gap-4 py-6">
+                        @foreach ($genres as $genre)
+                            <x-programmation.filtre-link route="{{ route('programmation.genre', $genre->title) }}#horaire"
+                                :actif="(is_array($filteredGenre) && $filteredGenre['genre'] === $genre->title) ||
+                                    (is_string($filteredGenre) && $filteredGenre === $genre->title)" color="{{ $genre->color }}">
+                                {{ $genre->title }}
+                            </x-programmation.filtre-link>
+                        @endforeach
 
-                    <x-programmation.filtre-link route="{{ route('programmation.index') }}#horaire" :actif="!isset($filteredGenre)">
-                        Tous
-                    </x-programmation.filtre-link>
+                        <x-programmation.filtre-link route="{{ route('programmation.index') }}#horaire" :actif="!isset($filteredGenre)">
+                            Tous
+                        </x-programmation.filtre-link>
+                    </div>
                 </div>
 
                 {{-- TITRE --}}
@@ -56,7 +62,7 @@
 
                         <div class="opacity-30">
                             <x-text.h3>
-                                18 au 22 novembre 2024
+                                17 au 21 novembre 2027
                             </x-text.h3>
                         </div>
                     @endif
@@ -66,12 +72,15 @@
                 <div class="w-full grid justify-center gap-12 grid-cols-1 my-20 md:grid-cols-2 lg:grid-cols-3">
 
                     @foreach ($movies as $movie)
-                        <article class="group lg:hover:scale-105 transition-all duration-150 ease-linear bg-white p-8">
+                        <article data-film data-genre="{{ $movie['genre'] ?? '' }}" class="group lg:hover:scale-105 transition-all duration-150 ease-linear bg-white p-8">
                             {{-- IMAGE --}}
-                            <div class="h-[200px] rounded-sm overflow-hidden">
+                            <div class="aspect-[2/3] rounded-sm overflow-hidden bg-noir">
                                 <a href="{{ route('programmation.movies.show', urlencode($movie['title'])) }}">
                                     <img src="{{ asset('images/movies/' . $movie['image']) }}"
-                                        alt="Image du film {{ $movie['title'] }}" class="object-cover w-full h-full">
+                                        alt="Affiche du film {{ $movie['title'] }}"
+                                        width="400" height="600"
+                                        loading="lazy" decoding="async"
+                                        class="object-cover w-full h-full">
                                 </a>
                             </div>
 

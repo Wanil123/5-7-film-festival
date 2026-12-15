@@ -1,7 +1,11 @@
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener('DOMContentLoaded', function () {
     const menuToggle = document.getElementById('menuToggle');
     const closeMenu = document.getElementById('closeMenu');
     const mobileNav = document.getElementById('mobileNav');
+
+    if (!menuToggle || !closeMenu || !mobileNav) {
+        return;
+    }
 
     function openMobileMenu() {
         mobileNav.classList.remove('hidden');

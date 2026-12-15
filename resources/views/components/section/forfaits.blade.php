@@ -20,7 +20,7 @@
 
                     {{-- LIEN --}}
                     <a href="{{ route('packages.index') }}">
-                        <img src="{{ asset('images/packages/'. $package->image) }}" alt="" class="object-cover w-full h-full bg-clip-content">
+                        <img src="{{ asset('images/packages/'. $package->image) }}" alt="" loading="lazy" decoding="async" class="object-cover w-full h-full bg-clip-content">
 
                         <div class="absolute top-1 w-full h-full p-4 text-white flex flex-col justify-center items-center">
                             <x-text.h3>

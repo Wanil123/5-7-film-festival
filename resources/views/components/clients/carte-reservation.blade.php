@@ -28,7 +28,7 @@
                 @foreach ($reservation->genres as $genre)
                     <p>
                         <strong>
-                            {{ $genre->date }}
+                            {{ $genre->formatted_date }}
                         </strong>
                     </p>
                 @endforeach

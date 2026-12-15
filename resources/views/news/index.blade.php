@@ -26,9 +26,9 @@
                             <div class="h-48 rounded-sm overflow-hidden">
                                 <a href="{{ route('news.show', $article->id) }}">
                                     @if (\File::exists(public_path("images/news/" . $article->image)))
-                                        <img src="{{ asset('images/news/'. $article->image) }}" alt="" class="object-cover w-full h-full">
+                                        <img src="{{ asset('images/news/'. $article->image) }}" alt="{{ $article->title }}" loading="lazy" decoding="async" class="object-cover w-full h-full">
                                     @else
-                                        <img src="{{ asset($article->image) }}" alt="" class="object-cover w-full h-full">
+                                        <img src="{{ asset($article->image) }}" alt="{{ $article->title }}" loading="lazy" decoding="async" class="object-cover w-full h-full">
                                     @endif
                                 </a>
                             </div>

@@ -4,14 +4,14 @@ export default {
         "./resources/**/*.blade.php",
         "./resources/**/*.js",
         "./resources/**/*.vue",
-        "./node_modules/flowbite/**/*.js"
     ],
 
     safelist: [
-        {
-            pattern: /bg|text-(noir|blanc|rouge|bleu|vert|rose|jaune)/,
-            variants: ["hover"],
-        },
+        'bg-jaune',
+        'bg-rose',
+        'bg-rouge',
+        'bg-bleu',
+        'bg-vert',
     ],
 
     theme: {
@@ -33,7 +33,5 @@ export default {
             },
         },
     },
-    plugins: [
-        require('flowbite/plugin')
-    ],
+    plugins: [],
 };

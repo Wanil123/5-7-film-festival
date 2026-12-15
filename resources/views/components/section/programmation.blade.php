@@ -36,8 +36,9 @@
                         </div>
 
                         <img src="{{ asset('images/genres/' . $genre->image) }}"
-                            alt="Image de fond du genre cinématographique {{ $genre->title }}"
-                            class="absolute right-0 lg:grayscale lg:group-hover:grayscale-0 scale-110 lg:group-hover:scale-125 transition duration-200 ease-linear">
+                            alt="Image du genre {{ $genre->title }}"
+                            loading="lazy" decoding="async"
+                            class="absolute right-0 h-full w-full object-cover lg:grayscale lg:group-hover:grayscale-0 scale-110 lg:group-hover:scale-125 transition duration-200 ease-linear">
                     </div>
                 </a>
 

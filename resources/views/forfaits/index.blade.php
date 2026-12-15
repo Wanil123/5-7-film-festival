@@ -31,7 +31,7 @@
                                         {{ $package->price }}
                                     </x-text.h4>
                                 </div>
-                                <img src="{{ asset('images/packages/' . $package->image) }}" alt="Image du forfait {{ $package->title }}" class="h-[300px]">
+                                <img src="{{ asset('images/packages/' . $package->image) }}" alt="" loading="lazy" decoding="async" class="h-[300px] w-full object-cover">
                             </div>
                         </div>
 
@@ -68,7 +68,7 @@
                                     @forelse ($genres as $genre)
                                         <option value="{{ $genre->id }}"
                                             @if (old('genre_id') == $genre->id) selected @endif>
-                                            {{ $genre->title }} - {{ $genre->date }}
+                                            {{ $genre->title }} - {{ $genre->formatted_date }}
                                         </option>
                                     @empty
                                         <option disabled>
@@ -85,7 +85,7 @@
                                     @forelse ($genres as $genre)
                                         <option value="{{ $genre->id }}"
                                             @if (old('first_genre_id') == $genre->id) selected @endif>
-                                            {{ $genre->title }} - {{ $genre->date }}
+                                            {{ $genre->title }} - {{ $genre->formatted_date }}
                                         </option>
                                     @empty
                                         <option disabled>
@@ -98,7 +98,7 @@
                                     @forelse ($genres as $genre)
                                         <option value="{{ $genre->id }}"
                                             @if (old('second_genre_id') == $genre->id) selected @endif>
-                                            {{ $genre->title }} - {{ $genre->date }}
+                                            {{ $genre->title }} - {{ $genre->formatted_date }}
                                         </option>
                                     @empty
                                         <option disabled>

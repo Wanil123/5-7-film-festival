@@ -33,7 +33,7 @@
 
             <p>
                 <strong>
-                    {{ $user->created_at }}
+                    {{ $user->created_at->format('d/m/Y') }}
                 </strong>
             </p>
 

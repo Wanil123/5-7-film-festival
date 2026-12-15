@@ -1,4 +1,4 @@
-<header class="flex flex-row justify-between items-center m-auto p-4 max-w-[1600px] lg:p-10 qodef-mobile-header">
+<header class="sticky top-0 z-40 flex flex-row justify-between items-center m-auto p-4 max-w-[1600px] lg:px-10 bg-blanc/90 backdrop-blur border-b border-gris_pale/70 qodef-mobile-header">
 
     {{-- LOGO --}}
     @if (Route::currentRouteName() == 'registering' || Route::currentRouteName() == 'connexion')
@@ -55,12 +55,19 @@
             {{-- ICONE CONNEXION/INSCRIPTION --}}
             @if (Route::currentRouteName() !== 'registering' && Route::currentRouteName() !== 'connexion')
                 <li>
-                    <a href="{{ route('connexion') }}"
-                        class="flex items-center p-2 bg-noir text-white rounded-full border-4 border-noir hover:bg-transparent hover:text-noir transition duration-100 ease-linear">
-                        <span class="material-symbols-rounded text-5xl">
-                            face
-                        </span>
-                    </a>
+                    @auth
+                        <a href="{{ auth()->user()->can('admin') ? route('admin.users') : route('client') }}"
+                            aria-label="Mon compte"
+                            class="flex items-center p-2 bg-noir text-white rounded-full border-4 border-noir hover:bg-transparent hover:text-noir transition duration-100 ease-linear">
+                            <span class="material-symbols-rounded text-5xl" aria-hidden="true">face</span>
+                        </a>
+                    @else
+                        <a href="{{ route('connexion') }}"
+                            aria-label="Connexion"
+                            class="flex items-center p-2 bg-noir text-white rounded-full border-4 border-noir hover:bg-transparent hover:text-noir transition duration-100 ease-linear">
+                            <span class="material-symbols-rounded text-5xl" aria-hidden="true">face</span>
+                        </a>
+                    @endauth
                 </li>
             @endif
 

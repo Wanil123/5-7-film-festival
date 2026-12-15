@@ -50,7 +50,8 @@
                     <div class="flex justify-center mb-8">
                         <div class="w-full max-w-[320px] sm:max-w-xs md:max-w-md lg:max-w-xl">
                             <img src="{{ asset('images/movies/' . $movie['image']) }}"
-                                alt="Image du film {{ $movie['title'] }}"
+                                alt="Affiche du film {{ $movie['title'] }}"
+                                width="640" height="960"
                                 class="w-full h-auto object-cover rounded-sm">
                         </div>
                     </div>
@@ -73,22 +74,17 @@
                         Bande annonce
                     </x-text.h2>
 
-                    @if ($movie['trailer_url'])
-                        @php
-
-                            if (strpos($movie['trailer_url'], 'watch?v=') !== false) {
-                                $embedUrl = str_replace('watch?v=', 'embed/', $movie['trailer_url']);
-                            } else {
-                                $embedUrl = $movie['trailer_url'];
-                            }
-
-                        @endphp
-
-                        <div class="w-full"
-                            style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-                            <iframe class="absolute top-0 left-0 w-full h-full" src="{{ $embedUrl }}"
-                                frameborder="0" allowfullscreen></iframe>
+                    @if ($embedUrl)
+                        <div class="relative w-full overflow-hidden" style="padding-bottom: 56.25%; height: 0;">
+                            <iframe class="absolute top-0 left-0 h-full w-full"
+                                src="{{ $embedUrl }}"
+                                title="Bande-annonce de {{ $movie['title'] }}"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen></iframe>
                         </div>
+                    @elseif (!empty($movie['trailer_url']))
+                        <a href="{{ $movie['trailer_url'] }}" class="underline" rel="noopener">Voir la bande-annonce</a>
                     @endif
                 </div>
 
@@ -118,23 +114,25 @@
 
     </main>
 
-    <!-- Dans le meme genre -->
-    {{-- <section class="bg-gray-100 py-8 sm:py-10">
-        <div class="container mx-auto w-full max-w-[1300px]">
-            <h3 class="text-xl sm:text-2xl font-bold mb-2">Dans le même genre</h3>
-            <span class="px-3 py-1 bg-yellow-400 text-black rounded-md text-sm mb-4 inline-block">{{ $currentGenre }}</span>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                @foreach ($similarMovies as $similarMovie)
-                    <div>
-                        <img src="{{ asset('images/movies/' . $similarMovie['image']) }}" alt="{{ $similarMovie['title'] }}"
-                             class="w-full h-auto object-cover rounded-lg shadow-lg mb-4">
-                        <h4 class="text-base sm:text-lg font-semibold">{{ $similarMovie['title'] }}</h4>
-                        <a href="{{ route('programmation.movies.show', $similarMovie->id) }}" class="text-blue-500 hover:underline">Voir le film &rarr;</a>
-                    </div>
-                @endforeach
+    @if (count($similarMovies))
+        <section class="bg-blanc px-4 py-16">
+            <div class="mx-auto w-full max-w-[1300px]">
+                <h2 class="text-2xl font-bold mb-6">Dans le même genre</h2>
+                <div class="grid grid-cols-2 gap-6 lg:grid-cols-4">
+                    @foreach ($similarMovies as $similarMovie)
+                        <a href="{{ route('programmation.movies.show', urlencode($similarMovie['title'])) }}" class="group">
+                            <img src="{{ asset('images/movies/' . $similarMovie['image']) }}"
+                                alt="Affiche du film {{ $similarMovie['title'] }}"
+                                width="300" height="450"
+                                loading="lazy" decoding="async"
+                                class="mb-3 aspect-[2/3] w-full object-cover">
+                            <span class="font-semibold group-hover:underline">{{ $similarMovie['title'] }}</span>
+                        </a>
+                    @endforeach
+                </div>
             </div>
-        </div>
-    </section> --}}
+        </section>
+    @endif
 
     <div class="bg-white">
         <x-base.footer />

@@ -69,7 +69,7 @@
     <section class="w-full p-2 bg-noir text-blanc">
         <div class="flex flex-col items-center justify-between max-w-[1280px] m-auto space-y-2 sm:flex-row sm:-space-y-0">
             <div>
-                <p>&copy; 2024 | 5:7 Festival de films</p>
+                <p>&copy; 2026 | 5:7 Festival de films</p>
             </div>
 
             {{-- ÉQUIPE --}}
@@ -79,8 +79,8 @@
                 </div>
 
                 <div class="p-2">
-                    <a href="https://github.com/LaylaTamblini/LABEST_projet_web_2" target="_blank">
-                        <img src="{{ asset('images/logo/labest.webp') }}" alt="Logo LaBEST Équipe" class="w-20">
+                    <a href="{{ route('index') }}">
+                        <img src="{{ asset('images/logo/labest.webp') }}" alt="Logo 5:7" class="w-20">
                     </a>
                 </div>
             </div>

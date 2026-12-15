@@ -33,7 +33,7 @@
             </p>
             <p>
                 <strong>
-                    {{ $movie->genre->date }}
+                    {{ $movie->genre->formatted_date }}
                 </strong>
             </p>
 

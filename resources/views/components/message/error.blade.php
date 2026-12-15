@@ -2,7 +2,7 @@
     {{-- Texte --}}
     <div class="text-sm font-medium sm:text-lg">
         <span class="font-black">Oupsi ! </span>
-        {{ session('error') }}
+        {{ session('erreur') }}
     </div>
 
     {{-- BUTTON --}}

@@ -11,7 +11,7 @@
 
             <div class="max-w-[600px] space-y-2">
                 <x-text.paragraphe>
-                    Au 5:7 Festival de films, nous célébrons les cinq genres incontournables du 7e art. Notre idée est née d'une envie de réunir les cinéphiles autour des grandes catégories cinématographiques que sont le <span class="font-extrabold">drame</span>, la <span class="font-extrabold">comédie</span>, l'<span class="font-extrabold">action</span> la <span class="font-extrabold">science-fiction</span>, et l'<span class="font-extrabold">horreur</span>.
+                    Au 5:7 Festival de films, nous célébrons les cinq genres incontournables du 7e art. Notre idée est née d'une envie de réunir les cinéphiles autour des grandes catégories cinématographiques que sont le <span class="font-extrabold">drame</span>, la <span class="font-extrabold">comédie</span>, l'<span class="font-extrabold">action</span>, la <span class="font-extrabold">science-fiction</span>, et l'<span class="font-extrabold">horreur</span>.
                 </x-text.paragraphe>
 
                 <x-text.paragraphe>

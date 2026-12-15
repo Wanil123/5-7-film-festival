@@ -26,7 +26,7 @@
                 <li><a href="{{ route('index') }}">Accueil</a></li>
 
                 @if (Route::currentRouteName() == 'connexion')
-                    <li><a href="{{ route('connexion') }}">Inscription</a></li>
+                    <li><a href="{{ route('registering') }}">Inscription</a></li>
                 @elseif (Route::currentRouteName() == 'registering')
                     <li><a href="{{ route('connexion') }}">Connexion</a></li>
                 @elseif (Auth::check())
