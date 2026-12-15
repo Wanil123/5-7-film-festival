@@ -1,0 +1,8 @@
+.qodef-mobile-nav {
+    transform: translateY(-100%);
+    transition: transform 0.5s ease-in-out;
+}
+
+.qodef-mobile-nav.open {
+    transform: translateY(0);
+}

@@ -1,0 +1,417 @@
+[
+    {
+        "genre": "Horreur",
+        "films": [
+            {
+                "title": "Hereditary",
+                "description": "Hereditary est un chef-d'œuvre de l'horreur moderne qui plonge dans les thèmes du traumatisme familial, du chagrin et des secrets générationnels. Le film suit la famille Graham, en particulier Annie, une artiste miniaturiste qui tente de faire face à la perte de sa mère distante et énigmatique. Cependant, la mort de cette dernière déclenche une série d'événements étranges et terrifiants qui font sombrer la famille dans la folie. Les secrets cachés depuis des générations viennent alors hanter la famille, révélant des forces sombres qui bouleversent leur vie quotidienne.",
+                "release": "2024-03-20",
+                "image": "hereditary.webp",
+                "director": "Ari Aster",
+                "length": 127,
+                "trailer_url": "https://www.youtube.com/watch?v=V6wWKNij_1M",
+                "schedule": "20:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "The Babadook",
+                "description": "Une mère célibataire, tourmentée par la perte de son mari, se retrouve aux prises avec une sombre entité surnaturelle libérée par un mystérieux livre pour enfants. Alors que les événements paranormaux s'intensifient, elle est forcée de confronter ses peurs les plus profondes. Le Babadook, représentant les angoisses enfouies et le deuil non résolu, plonge la famille dans un cauchemar psychologique où il devient de plus en plus difficile de séparer le réel de l’imaginaire.",
+                "release": "2024-03-20",
+                "image": "babadook.webp",
+                "director": "Jennifer Kent",
+                "length": 93,
+                "trailer_url": "https://www.youtube.com/watch?v=k5WQZzDRVtw",
+                "schedule": "18:00",
+                "country": "Australie",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "It Follows",
+                "description": "Après une rencontre sexuelle, une jeune femme est traquée par une force inconnue qui prend la forme de différentes personnes. Ce mal insaisissable avance lentement mais inévitablement, et elle doit trouver un moyen de briser la malédiction avant qu'il ne soit trop tard. La terreur grandit à chaque instant, créant une atmosphère oppressante où la menace omniprésente de 'l’autre' devient une métaphore puissante pour les angoisses et peurs adolescentes.",
+                "release": "2024-03-20",
+                "image": "itfollows.webp",
+                "director": "David Robert Mitchell",
+                "length": 100,
+                "trailer_url": "https://www.youtube.com/watch?v=HkZYbOH0ujw",
+                "schedule": "22:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "A Quiet Place",
+                "description": "Dans un monde post-apocalyptique envahi par des créatures aveugles mais ultra-sensibles au son, une famille tente de survivre en vivant dans un silence absolu. Toute erreur peut leur coûter la vie, et ils doivent s'adapter à cette nouvelle réalité terrifiante. Le silence devient leur seul moyen de survie, transformant chaque son, même le plus faible, en une menace potentielle. Les relations familiales sont mises à l'épreuve dans ce cadre terrifiant et silencieux.",
+                "release": "2024-03-20",
+                "image": "aquietplace.webp",
+                "director": "John Krasinski",
+                "length": 90,
+                "trailer_url": "https://www.youtube.com/watch?v=WR7cc5t7tv8",
+                "schedule": "16:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "The Witch",
+                "description": "En 1630 en Nouvelle-Angleterre, une famille d'immigrants est déchirée par des forces de sorcellerie, de magie noire et de possession. La tension grandit au sein de la famille alors que la peur et la paranoïa s'installent, menaçant de les détruire de l'intérieur. Ce film, basé sur des témoignages historiques, plonge le spectateur dans une époque où la croyance dans le surnaturel et la religion domine, créant une ambiance angoissante.",
+                "release": "2024-03-20",
+                "image": "thewitch.webp",
+                "director": "Robert Eggers",
+                "length": 92,
+                "trailer_url": "https://www.youtube.com/watch?v=iQXmlf3Sefg",
+                "schedule": "14:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "Get Out",
+                "description": "Get Out est une satire sociale effrayante qui explore la dynamique raciale en Amérique, alors qu'un jeune homme noir rend visite à la famille de sa petite amie blanche et découvre un secret terrifiant. Ce thriller psychologique distille une tension constante et aborde des questions profondes sur le racisme systémique à travers un prisme d'horreur inattendu, transformant le quotidien en cauchemar.",
+                "release": "2024-03-20",
+                "image": "getout.webp",
+                "director": "Jordan Peele",
+                "length": 104,
+                "trailer_url": "https://www.youtube.com/watch?v=DzfpyUB60YY",
+                "schedule": "12:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            }
+        ]
+    },
+    {
+        "genre": "Action",
+        "films": [
+            {
+                "title": "Mad Max: Fury Road",
+                "description": "Mad Max: Fury Road est une explosion d'adrénaline dans un monde post-apocalyptique où l'humanité se bat pour les dernières ressources. Max Rockatansky, un homme hanté par son passé, se retrouve pris dans une guerre entre Immortan Joe, un seigneur de guerre tyrannique, et Furiosa, une rebelle cherchant à libérer les 'épouses' de Joe. Le film est une longue course-poursuite à travers le désert avec des séquences d'action à couper le souffle, offrant une réflexion sur la survie, la rédemption et la résistance.",
+                "release": "2024-03-18",
+                "image": "madmax.webp",
+                "director": "George Miller",
+                "length": 120,
+                "trailer_url": "https://www.youtube.com/watch?v=hEJnMQG9ev8",
+                "schedule": "18:00",
+                "country": "Australie",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "John Wick",
+                "description": "John Wick est un film d'action viscéral et élégant qui suit un ancien tueur à gages, John Wick, alors qu'il revient dans le monde criminel brutal après que des gangsters ont tué son chien, dernier cadeau de sa défunte épouse. Le film se distingue par son esthétique stylisée, ses séquences d'action chorégraphiées avec une précision militaire, et son héros principal, incarné par Keanu Reeves, dans une quête de vengeance implacable.",
+                "release": "2024-03-18",
+                "image": "johnwick.webp",
+                "director": "Chad Stahelski",
+                "length": 101,
+                "trailer_url": "https://www.youtube.com/watch?v=2AUmvWm5ZDQ",
+                "schedule": "20:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "Fast & Furious 7",
+                "description": "Après la mort de Han, la famille de Dom est menacée par Deckard Shaw, le frère de Owen Shaw, à la recherche de vengeance. Dom et son équipe doivent s'unir pour empêcher Shaw de les éliminer, dans une course contre la montre à travers le monde. Le film combine scènes d’action explosives et moments poignants, tout en explorant le thème de la famille.",
+                "release": "2024-03-18",
+                "image": "fastfurious7.webp",
+                "director": "James Wan",
+                "length": 137,
+                "trailer_url": "https://www.youtube.com/watch?v=Skpu5HaVkOc",
+                "schedule": "22:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "Fast & Furious 8",
+                "description": "Dom Toretto est attiré dans le monde du terrorisme international par une mystérieuse femme nommée Cipher. Son équipe doit affronter son plus grand défi à ce jour alors que Dom semble les avoir trahis pour Cipher. Ce film explore la loyauté, les choix moraux et l’importance de la famille au milieu d'une action trépidante.",
+                "release": "2024-03-18",
+                "image": "fastfurious8.webp",
+                "director": "F. Gary Gray",
+                "length": 136,
+                "trailer_url": "https://www.youtube.com/watch?v=uisBaTkQAEs",
+                "schedule": "14:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "Fast & Furious 9",
+                "description": "Dom Toretto vit une vie paisible avec Letty et son fils, mais leur tranquillité est brisée lorsque Dom doit faire face à son frère Jakob, un assassin de haut niveau, dans une course contre le temps pour sauver sa famille. Ce volet intensifie la dynamique familiale et présente des scènes d'action à couper le souffle, tout en approfondissant l'histoire personnelle de Dom.",
+                "release": "2024-03-18",
+                "image": "fastfurious9.webp",
+                "director": "Justin Lin",
+                "length": 145,
+                "trailer_url": "https://www.youtube.com/watch?v=fEE4RO-_jug",
+                "schedule": "16:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "The Dark Knight",
+                "description": "Le Joker, un criminel anarchiste, pousse Gotham City dans le chaos. Batman doit affronter son ennemi le plus dangereux dans cette épopée d'action palpitante qui allie réflexion morale et scènes d'action mémorables. Ce film explore les dilemmes éthiques et la dualité entre l’ordre et le chaos, tout en présentant des performances légendaires, notamment celle de Heath Ledger.",
+                "release": "2024-03-18",
+                "image": "thedarkknight.webp",
+                "director": "Christopher Nolan",
+                "length": 152,
+                "trailer_url": "https://www.youtube.com/watch?v=EXeTwQWrcwY",
+                "schedule": "16:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            }
+        ]
+    },
+    {
+        "genre": "Sci-Fi",
+        "films": [
+            {
+                "title": "Dune",
+                "description": "Dune est une saga épique de science-fiction basée sur le roman de Frank Herbert. L'histoire suit Paul Atréides, un jeune homme destiné à un grand avenir, qui se retrouve plongé dans un conflit galactique sur la planète désertique Arrakis. Paul doit naviguer à travers les trahisons et les prophéties anciennes pour sauver son peuple et changer l'ordre galactique.",
+                "release": "2024-03-19",
+                "image": "dune.webp",
+                "director": "Denis Villeneuve",
+                "length": 156,
+                "trailer_url": "https://www.youtube.com/watch?v=n9xhJrPXop4",
+                "schedule": "20:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "Blade Runner 2049",
+                "description": "Dans un futur dystopique, un nouvel agent blade runner découvre un secret qui pourrait plonger ce qui reste de la société dans le chaos. Le film explore l'identité humaine et les questions philosophiques de la mémoire et de l'âme, tout en offrant des visuels spectaculaires et une intrigue captivante.",
+                "release": "2024-03-19",
+                "image": "bladerunner.webp",
+                "director": "Denis Villeneuve",
+                "length": 164,
+                "trailer_url": "https://www.youtube.com/watch?v=gCcx85zbxz4",
+                "schedule": "18:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "The Matrix",
+                "description": "The Matrix suit Neo, un hacker qui découvre que la réalité telle qu'il la connaît est une simulation contrôlée par des machines. Il doit choisir entre la vérité et l'illusion dans ce film culte qui révolutionne le cinéma de science-fiction.",
+                "release": "2024-03-19",
+                "image": "matrix.webp",
+                "director": "The Wachowskis",
+                "length": 136,
+                "trailer_url": "https://www.youtube.com/watch?v=vKQi3bBA1y8",
+                "schedule": "16:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "Star Wars: Episode IV - A New Hope",
+                "description": "Luke Skywalker, un fermier, se joint à une rébellion pour détruire l'Étoile Noire, une arme de destruction massive contrôlée par l'Empire. Ce film marque le début d'une des sagas les plus influentes du cinéma de science-fiction.",
+                "release": "2024-03-19",
+                "image": "starwars.webp",
+                "director": "George Lucas",
+                "length": 121,
+                "trailer_url": "https://www.youtube.com/watch?v=1g3_CFmnU7k",
+                "schedule": "14:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "Inception",
+                "description": "Un expert en vol de secrets industriels via l'infiltration des rêves se voit confier une tâche presque impossible : implanter une idée dans l'esprit d'un homme d'affaires. Pour réussir, il doit naviguer dans un monde de rêves imbriqués.",
+                "release": "2024-03-19",
+                "image": "inception.webp",
+                "director": "Christopher Nolan",
+                "length": 148,
+                "trailer_url": "https://www.youtube.com/watch?v=YoHD9XEInc0",
+                "schedule": "12:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "Interstellar",
+                "description": "Dans un futur où la Terre est mourante, un groupe d'explorateurs franchit une faille spatio-temporelle pour trouver une nouvelle planète habitable. Leur mission devient une lutte désespérée pour sauver l'humanité.",
+                "release": "2024-03-19",
+                "image": "interstellar.webp",
+                "director": "Christopher Nolan",
+                "length": 169,
+                "trailer_url": "https://www.youtube.com/watch?v=Lm8p5rlrSkY",
+                "schedule": "22:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            }
+        ]
+    },
+    {
+        "genre": "Drame",
+        "films": [
+            {
+                "title": "The Godfather",
+                "description": "L'histoire de la famille Corleone, une des plus puissantes dynasties du crime organisé aux États-Unis. Ce film légendaire explore les thèmes de la loyauté, de la trahison, et du pouvoir à travers les luttes familiales de Michael Corleone, qui est entraîné dans un monde de violence et de corruption.",
+                "release": "2024-03-17",
+                "image": "godfather.webp",
+                "director": "Francis Ford Coppola",
+                "length": 175,
+                "trailer_url": "https://www.youtube.com/watch?v=sY1S34973zA",
+                "schedule": "20:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "Schindler's List",
+                "description": "Oskar Schindler, un industriel allemand, sauve plus de mille Juifs de l'Holocauste en leur offrant un travail. Ce film bouleversant explore la bonté humaine face à l'horreur de la Seconde Guerre mondiale, mettant en lumière des moments poignants de survie et de courage.",
+                "release": "2024-03-17",
+                "image": "schindlerslist.webp",
+                "director": "Steven Spielberg",
+                "length": 195,
+                "trailer_url": "https://www.youtube.com/watch?v=gG22XNhtnoY",
+                "schedule": "18:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "12 Years a Slave",
+                "description": "L'histoire vraie de Solomon Northup, un homme noir libre du nord des États-Unis, kidnappé et vendu en esclavage dans le sud. Pendant douze ans, Solomon lutte pour survivre et retrouve enfin sa liberté après une épreuve déchirante.",
+                "release": "2024-03-17",
+                "image": "12yearsaslave.webp",
+                "director": "Steve McQueen",
+                "length": 134,
+                "trailer_url": "https://www.youtube.com/watch?v=z02Ie8wKKRg",
+                "schedule": "16:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "Forrest Gump",
+                "description": "Forrest Gump, un homme simple mais au cœur pur, traverse plusieurs décennies d'histoire américaine, influençant de nombreux événements majeurs de l’époque. Sa vie extraordinaire, marquée par des rencontres improbables, symbolise une vision unique du rêve américain.",
+                "release": "2024-03-17",
+                "image": "forrestgump.webp",
+                "director": "Robert Zemeckis",
+                "length": 142,
+                "trailer_url": "https://www.youtube.com/watch?v=bLvqoHBptjg",
+                "schedule": "14:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "Joker",
+                "description": "Arthur Fleck, un homme mentalement instable, est marginalisé par la société et ignoré par ceux qui pourraient l'aider. Après une série de revers, Arthur sombre dans la folie et devient le tristement célèbre Joker. Ce film met en lumière la lutte intérieure d’un homme contre une société qui l’ignore.",
+                "release": "2024-03-17",
+                "image": "joker.webp",
+                "director": "Todd Phillips",
+                "length": 122,
+                "trailer_url": "https://www.youtube.com/watch?v=t433PEQGErc",
+                "schedule": "12:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "Parasite",
+                "description": "Parasite est une satire sociale poignante et sombre qui suit la famille Kim, vivant dans la pauvreté, qui s'infiltre dans la vie de la riche famille Park. Ce film primé explore les disparités économiques et les luttes de classe à travers un récit captivant et imprévisible.",
+                "release": "2024-03-17",
+                "image": "parasite.webp",
+                "director": "Bong Joon Ho",
+                "length": 132,
+                "trailer_url": "https://www.youtube.com/watch?v=5xH0HfJHsaY",
+                "schedule": "22:00",
+                "country": "Corée du Sud",
+                "language": "Coréen",
+                "subtitle": "Français"
+            }
+        ]
+    },
+    {
+        "genre": "Comédie",
+        "films": [
+            {
+                "title": "Superbad",
+                "description": "Deux adolescents, Seth et Evan, tentent désespérément de se procurer de l'alcool pour une fête afin de devenir populaires auprès de leurs camarades. Ce qui commence comme une quête simple se transforme en une série d'aventures hilarantes, où leur amitié est mise à l'épreuve à plusieurs reprises.",
+                "release": "2024-03-16",
+                "image": "superbad.webp",
+                "director": "Greg Mottola",
+                "length": 113,
+                "trailer_url": "https://www.youtube.com/watch?v=MNpoTxeydiY",
+                "schedule": "20:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "The Hangover",
+                "description": "Après une nuit de débauche à Las Vegas, trois amis se réveillent sans aucun souvenir de la veille et découvrent que le marié a disparu. Ils doivent retracer leurs pas pour le retrouver avant son mariage imminent, dans une comédie où tout peut arriver.",
+                "release": "2024-03-16",
+                "image": "hangover.webp",
+                "director": "Todd Phillips",
+                "length": 100,
+                "trailer_url": "https://www.youtube.com/watch?v=tcdUhdOlz9M",
+                "schedule": "18:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "Anchorman",
+                "description": "Dans les années 1970, Ron Burgundy est le roi incontesté des infos télévisées de San Diego. Cependant, l'arrivée d'une journaliste ambitieuse, Veronica Corningstone, bouleverse l'équilibre de l'équipe de Ron. Une comédie délirante sur l'univers des médias.",
+                "release": "2024-03-16",
+                "image": "anchorman.webp",
+                "director": "Adam McKay",
+                "length": 94,
+                "trailer_url": "https://www.youtube.com/watch?v=NJQ4qEWm9lU",
+                "schedule": "16:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "Step Brothers",
+                "description": "Brennan et Dale, deux hommes adultes vivant encore chez leurs parents respectifs, se retrouvent à cohabiter lorsque leurs parents se marient. Ce qui commence comme une rivalité enfantine se transforme en une amitié inattendue. Ce film explore avec humour la dynamique d'une nouvelle famille recomposée.",
+                "release": "2024-03-16",
+                "image": "stepbrothers.webp",
+                "director": "Adam McKay",
+                "length": 98,
+                "trailer_url": "https://www.youtube.com/watch?v=CewglxElBK0",
+                "schedule": "14:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "Zombieland",
+                "description": "Dans une Amérique post-apocalyptique infestée de zombies, quatre survivants aux personnalités contrastées s'unissent pour survivre et traverser le pays en quête d'une zone sûre. Zombieland mélange action et comédie dans une aventure pleine d’humour noir et de situations improbables.",
+                "release": "2024-03-16",
+                "image": "zombieland.webp",
+                "director": "Ruben Fleischer",
+                "length": 88,
+                "trailer_url": "https://www.youtube.com/watch?v=8m9EVP8X7N8",
+                "schedule": "12:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            },
+            {
+                "title": "The Grand Budapest Hotel",
+                "description": "Dans une Europe imaginaire d'avant-guerre, Gustave H., concierge d'un grand hôtel, se retrouve impliqué dans un complot pour un tableau inestimable. Ce film excentrique allie humour subtil et aventures rocambolesques dans un style visuel inimitable.",
+                "release": "2024-03-16",
+                "image": "grandbudapesthotel.webp",
+                "director": "Wes Anderson",
+                "length": 99,
+                "trailer_url": "https://www.youtube.com/watch?v=1Fg5iWmQjwk",
+                "schedule": "22:00",
+                "country": "États-Unis",
+                "language": "Anglais",
+                "subtitle": "Français"
+            }
+        ]
+    }
+]
