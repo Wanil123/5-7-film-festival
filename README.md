@@ -6,9 +6,7 @@ Site d'un festival de films fictif, à Laval, du 17 au 21 novembre 2027. Cinq ge
 
 ## Démo
 
-Le lien du site en ligne ira ici, une fois le service Render créé :
-
-https://5-7-film-festival.onrender.com
+[Ouvrir le festival](https://five-7-film-festival.onrender.com/)
 
 Comptes de démo seulement. Le mot de passe est `password` pour les deux. Ce ne sont pas de vrais mots de passe, il ne faut pas les réutiliser ailleurs.
 
@@ -38,10 +36,10 @@ J'ai fait le front-end et le back-end.
 Il faut PHP 8.3, Composer et Node 22.
 
 ```bash
+composer install
 cp .env.example .env
 php artisan key:generate
 touch database/database.sqlite
-composer install
 npm install
 npm run build
 php artisan migrate --seed
@@ -60,7 +58,7 @@ Le site est sur http://localhost:8000. Le conteneur écoute sur la variable `POR
 
 ## Mettre en ligne sur Render
 
-Le fichier `render.yaml` décrit un service web gratuit qui construit le `Dockerfile`. `APP_KEY` est généré par Render, il n'est pas dans le dépôt. Après avoir connecté le repo, il reste à lancer le Blueprint depuis le dashboard. L'URL obtenue remplace le lien de la section Démo.
+Le fichier `render.yaml` décrit un service web gratuit qui construit le `Dockerfile`. `APP_KEY` est généré par Render, il n'est pas dans le dépôt. Le service utilise SQLite et répond sur `/up` pour le contrôle de disponibilité.
 
 ## Captures
 

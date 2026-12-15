@@ -12,7 +12,8 @@ class Subgenre extends Model
     /**
      * Relation plusieurs-à-plusieurs avec le modèle Movie
      */
-    public function movies(){
+    public function movies()
+    {
         return $this->belongsToMany(Movie::class);
     }
 }

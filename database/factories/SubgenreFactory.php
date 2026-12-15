@@ -18,7 +18,7 @@ class SubgenreFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => Str::random(9)
+            'title' => Str::random(9),
         ];
     }
 }

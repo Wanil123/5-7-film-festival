@@ -6,22 +6,23 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-     /**
+    /**
      * Run the migrations.
      */
     public function up(): void
-{
-    Schema::create('programmations', function (Blueprint $table) {
-        $table->id();
-        $table->string('title');
-        $table->text('description');
-        $table->time('schedule')->nullable();
-        $table->string('image')->default('images/placeholder.svg');
-        $table->foreignId('genre_id')->constrained()->onDelete('cascade');
-        $table->timestamps();
-    });
-}
-     /**
+    {
+        Schema::create('programmations', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');
+            $table->text('description');
+            $table->time('schedule')->nullable();
+            $table->string('image')->default('images/placeholder.svg');
+            $table->foreignId('genre_id')->constrained()->onDelete('cascade');
+            $table->timestamps();
+        });
+    }
+
+    /**
      * Reverse the migrations.
      */
     public function down(): void

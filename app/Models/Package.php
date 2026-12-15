@@ -12,14 +12,16 @@ class Package extends Model
     /**
      * Relation plusieurs-à-plusieurs avec le modèle User
      */
-    public function users() {
-        return $this->belongsToMany(User::class, "reservations");
+    public function users()
+    {
+        return $this->belongsToMany(User::class, 'reservations');
     }
 
     /**
      * Relation un-à-plusieurs avec le modèle Reservation
      */
-    public function reservations(){
+    public function reservations()
+    {
         return $this->hasMany(Reservation::class);
     }
 }

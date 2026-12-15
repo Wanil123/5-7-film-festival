@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Genre;
 use App\Models\Package;
-use Illuminate\Http\Request;
 
 class PackageController extends Controller
 {
@@ -15,7 +14,7 @@ class PackageController extends Controller
     {
         return view('forfaits.index', [
             'packages' => Package::all(),
-            'genres' => Genre::all()
+            'genres' => Genre::all(),
         ]);
     }
 }

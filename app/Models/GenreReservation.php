@@ -8,5 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class GenreReservation extends Model
 {
     use HasFactory;
-    protected $table = "genre_reservation";
+
+    protected $table = 'genre_reservation';
 }
