@@ -2,38 +2,26 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ContactRequest;
 use App\Models\Contact;
-use Illuminate\Http\Request;
 
 class ContactController extends Controller
 {
     /**
      * Traite l'enregistrement d'un message du formulaire de contact.
-     *
-     * @param Request $request
      */
-    public function store(Request $request)
+    public function store(ContactRequest $request)
     {
-        $validated_data = $request->validate([
-            'fullname' => ['required'],
-            'email' => ['required'],
-            'message' => ['required'],
-        ], [
-            'fullname.required' => 'Le nom complet est requis',
-            'email.required' => 'Le courriel est requis',
-            'message.required' => 'Le message est requis',
-        ]);
+        $validated = $request->validated();
 
-        $contact = new Contact();
-
-        $contact->fullname = $validated_data['fullname'];
-        $contact->email = $validated_data['email'];
-        $contact->message = $validated_data['message'];
-
+        $contact = new Contact;
+        $contact->fullname = $validated['fullname'];
+        $contact->email = $validated['email'];
+        $contact->message = $validated['message'];
         $contact->save();
 
         return redirect()
             ->route('index')
-            ->with('success', 'Votre message a été envoyé!');
+            ->with('succes', 'Votre message a été envoyé!');
     }
 }

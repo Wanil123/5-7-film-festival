@@ -2,11 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Programmation;
 use App\Models\Genre;
 use App\Models\News;
 use App\Models\Package;
-use Illuminate\Http\Request;
 
 class WebsiteController extends Controller
 {
@@ -24,7 +22,6 @@ class WebsiteController extends Controller
 
     /**
      * Affiche la page du festival avec toutes les programmations.
-     *
      */
     public function festival()
     {

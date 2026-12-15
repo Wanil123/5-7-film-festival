@@ -4,7 +4,6 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class IsClient
@@ -16,7 +15,9 @@ class IsClient
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::user()->role_id != 1) {
+        $user = $request->user();
+
+        if (! $user || $user->role?->title !== 'client') {
             return redirect()->route('admin.users');
         }
 

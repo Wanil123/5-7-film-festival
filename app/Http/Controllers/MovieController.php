@@ -2,194 +2,118 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\MovieRequest;
 use App\Models\Genre;
 use App\Models\Movie;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class MovieController extends Controller
 {
-    /**
-     * Affiche la liste de films
-     */
-    public function index(){
+    public function index()
+    {
+        $this->authorize('viewAny', Movie::class);
+
         return view('admin.films.index', [
-            'movies' => Movie::get()
+            'movies' => Movie::with('genre')->get(),
         ]);
     }
 
-    /**
-     * Affiche le formulaire de création de film
-     */
-    public function create(){
+    public function create()
+    {
+        $this->authorize('create', Movie::class);
+
         return view('admin.films.create', [
-            'genres' => Genre::get()
+            'genres' => Genre::get(),
         ]);
     }
 
-    /**
-     * Traite l'ajout d'un film
-     *
-     * @param Request $request
-     */
-    public function store(Request $request){
-        // Validation
-        $validates = $request->validate([
-            "title" => "required|max:255",
-            "schedule" => "required",
-            "release" => "required",
-            "description" => "required",
-            "image" => "required",
-            "director" => "required|max:255",
-            "trailer_url" => "required",
-            "length" => "required",
-            "country" => "required|max:100",
-            "language" => "required|max:100",
-            "subtitle" => "max:100",
-            "genre_id" => "required",
-        ], [
-            "title.required" => "Le titre est obligatoire",
-            "title.max" => "Le titre ne peut dépasser un maximum de :max lettres ou chiffres",
-            "schedule.required" => "L'horaire est obligatoire",
-            "release.required" => "La sortie est obligatoire",
-            "description.required" => "La description est obligatoire",
-            "image.required" => "L'image est obligatoire",
-            "director.required" => "Le réalisateur est obligatoire",
-            "director.max" => "Le réalisateur ne peut dépasser un maximum de :max lettres ou chiffres",
-            "trailer_url.required" => "La bande-annonce est obligatoire",
-            "length.required" => "La durée est obligatoire",
-            "country.required" => "Le pays est obligatoire",
-            "country.max" => "Le pays ne peut dépasser un maximum de :max lettres ou chiffres",
-            "language.required" => "La langue est obligatoire",
-            "language.max" =>"La langue ne peut dépasser un maximum de :max lettres ou chiffres",
-            "subtitle.max" =>"La langue de sous-titrage ne peut dépasser un maximum de :max lettres ou chiffres",
-            "genre_id.required" => "Le genre est obligatoire"
-        ]);
+    public function store(MovieRequest $request)
+    {
+        $this->authorize('create', Movie::class);
 
-        $movie = new Movie();
-        $movie->title = $validates["title"];
-        $movie->schedule = $validates["schedule"];
-        $movie->release = $validates["release"];
-        $movie->description = $validates["description"];
-        $movie->director = $validates["director"];
+        $data = $request->validated();
 
-        Storage::putFile('public/uploads', $request->image);
-        $movie->image = "/storage/uploads/" . $request->image->hashName();
-
-        $movie->trailer_url = $validates["trailer_url"];
-        $movie->length = $validates["length"];
-        $movie->country = $validates["country"];
-        $movie->language = $validates["language"];
-
-        if(!$validates["subtitle"]) {
-            $validates["subtitle"] = "n/a";
-        }
-        $movie->subtitle = $validates["subtitle"];
-
-        $movie->genre_id = $validates["genre_id"];
-
+        $movie = new Movie;
+        $this->remplir($movie, $data);
+        $movie->image = $this->stockerImage($request->file('image'));
         $movie->save();
 
         return redirect()
             ->route('admin.movies')
-            ->with('succes', "Le film a été créé avec succès!");
+            ->with('succes', 'Le film a été créé avec succès!');
     }
 
-    /**
-     * Affiche le formulaire de modification d'un film spécifique
-     *
-     * @param int $id
-     */
-    public function edit($id){
+    public function edit($id)
+    {
+        $movie = Movie::findOrFail($id);
+        $this->authorize('update', $movie);
+
         return view('admin.films.edit', [
-            "genres" => Genre::all(),
-            "movie" => Movie::findOrFail($id)
+            'genres' => Genre::all(),
+            'movie' => $movie,
         ]);
     }
 
-    /**
-     * Traite la modification d'un film
-     *
-     * @param Request $request
-     */
-    public function update(Request $request){
-        // Validation
-        $validates = $request->validate([
-            "id" => "required",
-            "title" => "required|max:255",
-            "schedule" => "required",
-            "release" => "required",
-            "description" => "required",
-            "image" => "required",
-            "director" => "required|max:255",
-            "trailer_url" => "required",
-            "length" => "required",
-            "country" => "required|max:100",
-            "language" => "required|max:100",
-            "subtitle" => "max:100",
-            "genre_id" => "required",
-        ], [
-            "id" => "Le film n'existe pas",
-            "title.required" => "Le titre est obligatoire",
-            "title.max" => "Le titre ne peut dépasser un maximum de :max lettres ou chiffres",
-            "schedule.required" => "L'horaire est obligatoire",
-            "release.required" => "La sortie est obligatoire",
-            "description.required" => "La description est obligatoire",
-            "image.required" => "L'image est obligatoire",
-            "director.required" => "Le réalisateur est obligatoire",
-            "director.max" => "Le réalisateur ne peut dépasser un maximum de :max lettres ou chiffres",
-            "trailer_url.required" => "La bande-annonce est obligatoire",
-            "length.required" => "La durée est obligatoire",
-            "country.required" => "Le pays est obligatoire",
-            "country.max" => "Le pays ne peut dépasser un maximum de :max lettres ou chiffres",
-            "language.required" => "La langue est obligatoire",
-            "language.max" =>"La langue ne peut dépasser un maximum de :max lettres ou chiffres",
-            "subtitle.max" =>"La langue de sous-titrage ne peut dépasser un maximum de :max lettres ou chiffres",
-            "genre_id.required" => "Le genre est obligatoire"
-        ]);
+    public function update(MovieRequest $request)
+    {
+        $data = $request->validated();
+        $movie = Movie::findOrFail($data['id']);
+        $this->authorize('update', $movie);
 
-        $movie = Movie::findOrFail($validates["id"]);
-        $movie->title = $validates["title"];
-        $movie->schedule = $validates["schedule"];
-        $movie->release = $validates["release"];
-        $movie->description = $validates["description"];
-        $movie->director = $validates["director"];
+        $this->remplir($movie, $data);
 
-        Storage::putFile('public/uploads', $request->image);
-        $movie->image = "/storage/uploads/" . $request->image->hashName();
-
-        $movie->trailer_url = $validates["trailer_url"];
-        $movie->length = $validates["length"];
-        $movie->country = $validates["country"];
-        $movie->language = $validates["language"];
-
-        if(!$validates["subtitle"]) {
-            $validates["subtitle"] = "n/a";
+        if ($request->hasFile('image')) {
+            $this->supprimerImage($movie->image);
+            $movie->image = $this->stockerImage($request->file('image'));
         }
-        $movie->subtitle = $validates["subtitle"];
-
-        $movie->genre_id = $validates["genre_id"];
 
         $movie->save();
 
         return redirect()
             ->route('admin.movies')
-            ->with('succes', "Le film a été modifié avec succès!");
+            ->with('succes', 'Le film a été modifié avec succès!');
     }
 
-    /**
-     * Traite la suppression d'un film
-     *
-     * @param Request $request
-     */
-    public function destroy(Request $request){
-        $movie = Movie::findOrFail($request->id);
+    public function destroy(Request $request)
+    {
+        $movie = Movie::findOrFail($request->integer('id'));
+        $this->authorize('delete', $movie);
 
-        Movie::destroy($movie->id);
+        $this->supprimerImage($movie->image);
+        $movie->delete();
 
         return redirect()
             ->route('admin.movies')
             ->with('succes', 'Le film a été supprimé!');
+    }
+
+    private function remplir(Movie $movie, array $data): void
+    {
+        $movie->title = $data['title'];
+        $movie->schedule = $data['schedule'];
+        $movie->release = $data['release'];
+        $movie->description = $data['description'];
+        $movie->director = $data['director'];
+        $movie->trailer_url = $data['trailer_url'];
+        $movie->length = $data['length'];
+        $movie->country = $data['country'];
+        $movie->language = $data['language'];
+        $movie->subtitle = $data['subtitle'] ?: 'n/a';
+        $movie->genre_id = $data['genre_id'];
+    }
+
+    private function stockerImage($fichier): string
+    {
+        return '/storage/'.$fichier->store('uploads', 'public');
+    }
+
+    private function supprimerImage(?string $chemin): void
+    {
+        if (! $chemin || ! str_starts_with($chemin, '/storage/uploads/')) {
+            return;
+        }
+
+        Storage::disk('public')->delete(substr($chemin, strlen('/storage/')));
     }
 }

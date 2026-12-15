@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Package;
+use App\Http\Requests\DestroyReservationRequest;
+use App\Http\Requests\StoreReservationRequest;
 use App\Models\Reservation;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class ReservationController extends Controller
 {
@@ -17,87 +16,47 @@ class ReservationController extends Controller
         $id = auth()->user()->id;
 
         return view('client.client', [
-            "reservations" => Reservation::where('user_id', '=', $id)->get()
+            'reservations' => Reservation::with(['package', 'genres'])
+                ->where('user_id', $id)
+                ->get(),
         ]);
     }
 
     /**
      * Traite la réservation d'un forfait
-     *
-     * @param Request $request
      */
-    public function reserve(Request $request)
+    public function reserve(StoreReservationRequest $request)
     {
-        // Package Ciné-Évasion
-        if ($request["package_id"] == 1) {
+        $data = $request->validated();
+        $packageId = (int) $data['package_id'];
 
-            // Validation
-            $validates = $request->validate([
-                "package_id" => "required",
-                "genre_id" => "required"
-            ], [
-                "package_id" => "Une erreur est survenue. Prends une pause et reviens plus tard :)",
-                "genre_id" => "Une erreur est survenue. Prends une pause et reviens plus tard :)"
+        $reservation = new Reservation;
+        $reservation->user_id = $request->user()->id;
+        $reservation->package_id = $packageId;
+        $reservation->save();
+
+        if ($packageId === 1) {
+            $reservation->genres()->attach($data['genre_id']);
+        } elseif ($packageId === 2) {
+            $reservation->genres()->attach([
+                $data['first_genre_id'],
+                $data['second_genre_id'],
             ]);
-
-            $reservation = new Reservation();
-            $reservation->user_id = Auth::user()->id;
-            $reservation->package_id = $validates["package_id"];
-
-            $reservation->save();
-            $reservation->genres()->attach($validates["genre_id"]);
-
-        // Package Duo-Cinéphile
-        } else if ($request["package_id"] == 2) {
-
-            // Validation
-            $validates = $request->validate([
-                "package_id" => "required",
-                "first_genre_id" => "required",
-                "second_genre_id" => "required"
-            ], [
-                "package_id" => "Une erreur est survenue. Prends une pause et reviens plus tard :)",
-                "first_genre_id" => "Une erreur est survenue. Prends une pause et reviens plus tard :)",
-                "second_genre_id" => "Une erreur est survenue. Prends une pause et reviens plus tard :)"
-            ]);
-
-            $reservation = new Reservation();
-            $reservation->user_id = Auth::user()->id;
-            $reservation->package_id = $validates["package_id"];
-
-            $reservation->save();
-            $reservation->genres()->attach($validates["first_genre_id"]);
-            $reservation->genres()->attach($validates["second_genre_id"]);
-
-        // Package 5:7 VIP
-        } else {
-            // Validation
-            $validates = $request->validate([
-                "package_id" => "required",
-            ], [
-                "package_id" => "Une erreur est survenue. Prends une pause et reviens plus tard :)",
-            ]);
-
-            $reservation = new Reservation();
-            $reservation->user_id = Auth::user()->id;
-            $reservation->package_id = $validates["package_id"];
-
-            $reservation->save();
         }
 
-        // Redirection
         return redirect()
             ->route('packages.index')
-            ->with('succes', "Votre forfait a été réservé!");
+            ->with('succes', 'Votre forfait a été réservé!');
     }
 
-    public function destroy(Request $request){
-        $reservation = Reservation::findOrFail($request->id);
+    public function destroy(DestroyReservationRequest $request)
+    {
+        $reservation = Reservation::findOrFail($request->validated('id'));
 
-        Reservation::destroy($reservation->id);
+        $this->authorize('delete', $reservation);
 
-        return redirect()
-            ->route('client')
-            ->with('succes', 'La réservation a été supprimé!');
+        $reservation->delete();
+
+        return back()->with('succes', 'La réservation a été supprimée.');
     }
 }
