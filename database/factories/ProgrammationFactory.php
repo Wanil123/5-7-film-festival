@@ -9,14 +9,11 @@ class ProgrammationFactory extends Factory
 {
     public function definition(): array
     {
-        $genres = ['action', 'comedie', 'drame', 'horreur', 'scifi'];
-        $selectedGenre = $this->faker->randomElement($genres);
-
         return [
             'title' => $this->faker->sentence(3),
             'description' => $this->faker->text(),
-            'image' => "images/programmations/{$selectedGenre}.jpg", // Associe l'image en fonction du genre
-            'genre_id' => Genre::inRandomOrder()->first()->id,
+            'image' => 'images/placeholder.svg',
+            'genre_id' => Genre::query()->inRandomOrder()->value('id'),
         ];
     }
 }

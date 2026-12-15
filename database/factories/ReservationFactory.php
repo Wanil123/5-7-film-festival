@@ -19,8 +19,8 @@ class ReservationFactory extends Factory
     public function definition(): array
     {
         return [
-            'package_id' =>  Package::inRandomOrder()->first(),
-            'user_id' => User::inRandomOrder()->first()
+            'package_id' => Package::query()->inRandomOrder()->value('id'),
+            'user_id' => User::query()->inRandomOrder()->value('id'),
         ];
     }
 }

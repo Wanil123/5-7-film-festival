@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Genre;
 use Carbon\Carbon;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class GenreSeeder extends Seeder
@@ -16,37 +15,37 @@ class GenreSeeder extends Seeder
     {
         Genre::factory()->create([
             'title' => 'Comédie',
-            'image' => 'poorthings.jpg',
-            'date' => Carbon::create('2024', '11', '18'),
-            'color' => 'jaune'
+            'image' => 'poorthings.webp',
+            'date' => Carbon::create(2027, 11, 17),
+            'color' => 'jaune',
         ]);
 
         Genre::factory()->create([
             'title' => 'Drame',
-            'image' => 'thebrutalist.jpg',
-            'date' => Carbon::create('2024', '11', '19'),
-            'color' => 'rose'
+            'image' => 'thebrutalist.webp',
+            'date' => Carbon::create(2027, 11, 18),
+            'color' => 'rose',
         ]);
 
         Genre::factory()->create([
             'title' => 'Action',
-            'image' => 'deadpoolwolverine.jpg',
-            'date' => Carbon::create('2024', '11', '20'),
-            'color' => 'rouge'
+            'image' => 'deadpoolwolverine.webp',
+            'date' => Carbon::create(2027, 11, 19),
+            'color' => 'rouge',
         ]);
 
         Genre::factory()->create([
             'title' => 'Sci-Fi',
-            'image' => 'dunepart2.jpg',
-            'date' => Carbon::create('2024', '11', '21'),
-            'color' => 'bleu'
+            'image' => 'dunepart2.webp',
+            'date' => Carbon::create(2027, 11, 20),
+            'color' => 'bleu',
         ]);
 
         Genre::factory()->create([
             'title' => 'Horreur',
-            'image' => 'hereditary.JPG',
-            'date' => Carbon::create('2024', '11', '22'),
-            'color' => 'vert'
+            'image' => 'hereditary.webp',
+            'date' => Carbon::create(2027, 11, 21),
+            'color' => 'vert',
         ]);
     }
 }

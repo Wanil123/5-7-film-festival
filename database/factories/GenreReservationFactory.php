@@ -19,8 +19,8 @@ class GenreReservationFactory extends Factory
     public function definition(): array
     {
         return [
-            'genre_id' => Genre::inRandomOrder()->first(),
-            'reservation_id' => Reservation::inRandomOrder()->first()
+            'genre_id' => Genre::query()->inRandomOrder()->value('id'),
+            'reservation_id' => Reservation::query()->inRandomOrder()->value('id'),
         ];
     }
 }

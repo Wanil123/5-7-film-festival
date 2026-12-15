@@ -17,7 +17,8 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
+        'firstname',
+        'lastname',
         'email',
         'password',
     ];
@@ -48,21 +49,24 @@ class User extends Authenticatable
     /**
      * Relation plusieurs-à-un avec le modèle Role
      */
-    public function role(){
+    public function role()
+    {
         return $this->belongsTo(Role::class);
     }
 
     /**
      * Relation plusieurs-à-plusieurs avec le modèle Package
      */
-    public function packages() {
-        return $this->belongsToMany(Package::class, "reservations");
+    public function packages()
+    {
+        return $this->belongsToMany(Package::class, 'reservations');
     }
 
     /**
      * Relation un-à-plusieurs avec le modèle Reservation
      */
-    public function reservations(){
+    public function reservations()
+    {
         return $this->hasMany(Reservation::class);
     }
 }

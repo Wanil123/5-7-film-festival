@@ -1,4 +1,5 @@
 <?php
+
 namespace Database\Factories;
 
 use Carbon\Carbon;
@@ -17,12 +18,12 @@ class NewsFactory extends Factory
     public function definition(): array
     {
         $images = [
-            'actu1.jpg',
-            'actu2.png',
-            'actu3.jpg',
-            'actu4.jpeg',
-            'actu5.jpeg',
-            'actu6.png',
+            'actu1.webp',
+            'actu2.webp',
+            'actu3.webp',
+            'actu4.webp',
+            'actu5.webp',
+            'actu6.webp',
         ];
 
         return [
@@ -37,12 +38,13 @@ class NewsFactory extends Factory
     {
         $titles = [
             "L'impact d'A24 sur le cinéma indépendant américain",
-            "La science-fiction en pleine expansion : Dune 2 promet des surprises",
+            'La science-fiction en pleine expansion : Dune 2 promet des surprises',
             "Les festivals de films en 2024 : à quoi s'attendre",
-            "Marvel Studios face à la concurrence de DC en 2024",
+            'Marvel Studios face à la concurrence de DC en 2024',
             "Le cinéma français à l'international : un retour en force",
-            "Festival de Cannes 2024 : les grands noms du cinéma attendus",
+            'Festival de Cannes 2024 : les grands noms du cinéma attendus',
         ];
+
         return $this->faker->randomElement($titles);
     }
 
@@ -60,8 +62,9 @@ class NewsFactory extends Factory
 
             "Le cinéma français vit un véritable renouveau à l'international. Avec des films qui abordent des sujets contemporains tout en préservant une esthétique singulière, le cinéma français revient sur le devant de la scène. Des réalisateurs comme Céline Sciamma (*Portrait de la jeune fille en feu*) et Ladj Ly (*Les Misérables*) portent fièrement les couleurs de la France dans les plus grands festivals mondiaux. En 2024, plusieurs films français sont pressentis pour être en compétition à Cannes, à Berlin et à Venise. Cette résurgence montre que le cinéma français, tout en respectant ses traditions, sait aussi s’adapter aux nouveaux défis contemporains.",
 
-            "Le Festival de Cannes, l'un des événements les plus prestigieux du cinéma, célébrera en 2024 sa nouvelle édition avec une programmation encore plus diversifiée. Des réalisateurs de renom, des stars internationales et des nouveaux talents se réuniront sur la Croisette pour célébrer le meilleur du cinéma mondial. La compétition sera féroce pour décrocher la Palme d'Or, avec des films venant de tous les continents. Le festival de cette année mettra également en lumière le cinéma d'Asie et d'Afrique, donnant ainsi une plateforme à des voix souvent sous-représentées. Les festivaliers peuvent s'attendre à une édition spectaculaire, riche en découvertes et en surprises."
+            "Le Festival de Cannes, l'un des événements les plus prestigieux du cinéma, célébrera en 2024 sa nouvelle édition avec une programmation encore plus diversifiée. Des réalisateurs de renom, des stars internationales et des nouveaux talents se réuniront sur la Croisette pour célébrer le meilleur du cinéma mondial. La compétition sera féroce pour décrocher la Palme d'Or, avec des films venant de tous les continents. Le festival de cette année mettra également en lumière le cinéma d'Asie et d'Afrique, donnant ainsi une plateforme à des voix souvent sous-représentées. Les festivaliers peuvent s'attendre à une édition spectaculaire, riche en découvertes et en surprises.",
         ];
+
         return $this->faker->randomElement($texts);
     }
 }

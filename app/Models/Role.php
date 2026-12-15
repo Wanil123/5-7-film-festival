@@ -9,10 +9,15 @@ class Role extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'title',
+    ];
+
     /**
      * Relation un-à-plusieurs avec le modèle User
      */
-    public function users() {
+    public function users()
+    {
         return $this->hasMany(User::class);
     }
 }

@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Package;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class PackageSeeder extends Seeder
@@ -20,7 +19,7 @@ class PackageSeeder extends Seeder
             'opening' => '10',
             'ending' => '23',
             'note' => 'Frais supplémentaires de 10$ afin de participer au 5 à 7 du 5 : 7',
-            'image' => 'package_1.png',
+            'image' => 'package_1.webp',
         ]);
 
         Package::factory()->create([
@@ -30,17 +29,17 @@ class PackageSeeder extends Seeder
             'opening' => '10',
             'ending' => '23',
             'note' => 'Frais supplémentaires de 10$ afin de participer au 5 à 7 du 5 : 7',
-            'image' => 'package_2.png',
+            'image' => 'package_2.webp',
         ]);
 
         Package::factory()->create([
             'title' => '5:7 VIP',
             'price' => '425',
-            'description' => "Grâce à ce forfait, ayaz accès à l'assemble de ce que le festival à vous offrir! Avec un accès privilégié aux 5 à 7 du 5:7,  profitez au maximum de cet événement cinématographique!",
+            'description' => "Grâce à ce forfait, ayez accès à l'ensemble de ce que le festival a à vous offrir. Avec un accès aux 5 à 7, profitez au maximum de l'événement.",
             'opening' => '10',
             'ending' => '23',
             'note' => 'Accès aux 5 à 7 du 5 : 7 !',
-            'image' => 'package_3.png',
+            'image' => 'package_3.webp',
         ]);
     }
 }

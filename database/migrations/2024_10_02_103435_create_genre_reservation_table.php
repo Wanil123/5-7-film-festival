@@ -24,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('genres_reservations');
+        Schema::dropIfExists('genre_reservation');
     }
 };

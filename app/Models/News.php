@@ -10,6 +10,13 @@ class News extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'title',
+        'text',
+        'date',
+        'image',
+    ];
+
     /**
      * Accesseur pour formater la date
      * Utilisation dans un fichier blade: $article->formatted_date
